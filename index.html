@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Ride</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body,html{
+  margin:0;
+  padding:0;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* PAGE */
+.page{
+  display:none;
+  height:100vh;
+  width:100%;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  background-size:cover;
+}
+
+/* BACKGROUNDS */
+#p1{
+  display:flex;
+  background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover;
+}
+#p2{
+  background:linear-gradient(#0f2027,#203a43,#2c5364);
+}
+#p3{
+  background:url('https://images.unsplash.com/photo-1493238792000-8113da705763') center/cover;
+}
+
+/* INPUT */
+input{
+  padding:8px;
+  width:200px;
+  border:none;
+  border-radius:6px;
+}
+
+/* BUTTON */
+.car-btn{
+  margin-top:15px;
+  padding:10px 20px;
+  border-radius:30px;
+  background:#111;
+  border:1px solid #555;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* COUNTDOWN */
+#countdown{
+  font-size:100px;
+  text-shadow:0 0 20px #fff,0 0 40px pink;
+}
+
+/* 🎂 CLEAN CAKE */
+.cake{
+  position:relative;
+  width:360px;
+  height:180px;
+  background:#fff;
+  border-radius:30px;
+  margin-top:50px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  cursor:pointer;
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  font-size:18px;
+}
+.h1{top:50px;left:40px;}
+.h2{top:80px;left:120px;}
+.h3{top:60px;right:50px;}
+.h4{top:30px;left:200px;}
+.h5{top:90px;right:120px;}
+.h6{top:120px;left:150px;}
+
+/* TOPPER */
+.topper{
+  position:absolute;
+  top:-50px;
+  width:100%;
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:28px;
+  color:#ff4d6d;
+}
+
+/* CANDLES */
+.candles{
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:12px;
+}
+.candle{
+  width:6px;
+  height:35px;
+  background:#fff;
+  position:relative;
+}
+.flame{
+  width:6px;
+  height:10px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-10px;
+  animation:flicker 0.2s infinite alternate;
+}
+@keyframes flicker{
+  from{transform:scale(1);}
+  to{transform:scale(1.3);}
+}
+
+/* MESSAGE */
+#message{
+  display:none;
+  font-family:'Great Vibes',cursive;
+  font-size:2.3em;
+  margin-top:20px;
+}
+
+/* FALLING */
+.fall{
+  position:fixed;
+  top:-20px;
+  font-size:18px;
+  animation:fall 5s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* LETTER */
+#letter{
+  max-width:700px;
+  text-align:left;
+  font-size:1.2em;
+  line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page">
+<h2>Ignition Access 🚗</h2>
+<input type="password" id="pass" placeholder="Access code">
+<button class="car-btn" onclick="check()">Start Engine</button>
+<p id="msg"></p>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+
+<h2 id="title">Engine Countdown</h2>
+<div id="countdown"></div>
+
+<div id="cakeContainer" style="display:none;">
+
+<div class="cake" id="cake">
+
+<div class="topper">Happy Birthday 💖</div>
+
+<div class="heart h1">❤</div>
+<div class="heart h2">❤</div>
+<div class="heart h3">❤</div>
+<div class="heart h4">❤</div>
+<div class="heart h5">❤</div>
+<div class="heart h6">❤</div>
+
+<div class="candles">
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+</div>
+
+</div>
+
+</div>
+
+<div id="message">💖 Happy Birthday My Love 💖</div>
+
+<button class="car-btn" id="nextBtn" style="display:none;" onclick="go('p3')">
+Continue Ride 🚗
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+<h1 style="font-family:Great Vibes;">For Dhruv ❤️</h1>
+
+<div id="letter">
+<p>My Dearest Dhruv,</p>
+<p>You are my journey, my destination, and my peace.</p>
+<p>Every moment with you feels like the most beautiful ride of my life.</p>
+<p>No matter where life takes us, I’ll always choose you.</p>
+<p>Happy Birthday ❤️</p>
+<p>Forever yours,<br>Nithya 💕</p>
+</div>
+
+</div>
+
+<script>
+
+/* NAV */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.style.display="none");
+  document.getElementById(id).style.display="flex";
+}
+go('p1');
+
+/* PASSWORD */
+let attempts=0;
+const hints=[
+"Hint 1: the first video you sent me 🎥",
+"Hint 2: this is not usually others get to see it 👀",
+"Hint 3: you had a bet with me for showing this video 😏"
+];
+
+function check(){
+  if(pass.value==="telegram"){
+    go('p2');
+    countdown();
+    return;
+  }
+
+  if(attempts<3){
+    msg.innerText=hints[attempts];
+  }else if(attempts<5){
+    msg.innerText="Think deeper ❤️";
+  }else{
+    msg.innerText="oh acha 3rd .. reach me out . i will give you the password but punishments will follow 😈";
+    pass.disabled=true;
+  }
+
+  attempts++;
+}
+
+/* COUNTDOWN */
+function countdown(){
+  let c=10;
+  let el=document.getElementById("countdown");
+
+  let t=setInterval(()=>{
+    el.innerText=c;
+    c--;
+    if(c<0){
+      clearInterval(t);
+      el.style.display="none";
+      document.getElementById("title").style.display="none"; // REMOVE TITLE
+      showCake();
+    }
+  },1000);
+}
+
+/* SHOW CAKE */
+function showCake(){
+  cakeContainer.style.display="block";
+  startMic();
+  falling();
+}
+
+/* FALLING */
+function falling(){
+  setInterval(()=>{
+    let icons=["💖","⭐","🌙"];
+    let el=document.createElement("div");
+    el.className="fall";
+    el.innerHTML=icons[Math.floor(Math.random()*3)];
+    el.style.left=Math.random()*100+"vw";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5000);
+  },500);
+}
+
+/* MIC */
+async function startMic(){
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const ctx=new AudioContext();
+    const mic=ctx.createMediaStreamSource(stream);
+    const analyser=ctx.createAnalyser();
+    mic.connect(analyser);
+
+    const data=new Uint8Array(analyser.frequencyBinCount);
+
+    function detect(){
+      analyser.getByteFrequencyData(data);
+      let vol=data.reduce((a,b)=>a+b)/data.length;
+      if(vol>60){
+        document.querySelectorAll(".flame").forEach(f=>f.style.display="none");
+      }
+      requestAnimationFrame(detect);
+    }
+    detect();
+  }catch(e){}
+}
+
+/* CAKE CLICK */
+cake.onclick=function(){
+  let flames=[...document.querySelectorAll(".flame")];
+  if(flames.every(f=>f.style.display==="none")){
+    cake.style.display="none";
+    message.style.display="block";
+    nextBtn.style.display="block";
+  }
+};
+
+</script>
+
+</body>
+</html>
